@@ -25,10 +25,14 @@ const seedData = async () => {
     }
     console.log('Seeded 4 hubs (including 1 non-operational hub).');
 
-    const agentEmail = 'agent@swiftparcel.com';
+    const agentEmail = process.env.SEED_AGENT_EMAIL || 'agent@swiftparcel.com';
     const existingAgent = await Customer.findOne({ email: agentEmail });
     if (!existingAgent) {
-      const hashedPassword = await bcrypt.hash('Agent@123', 10);
+      if (!process.env.SEED_AGENT_PASSWORD) {
+        throw new Error('SEED_AGENT_PASSWORD must be set before creating the seed agent.');
+      }
+
+      const hashedPassword = await bcrypt.hash(process.env.SEED_AGENT_PASSWORD, 10);
       await Customer.create({
         name: 'Delivery Agent',
         email: agentEmail,
@@ -36,7 +40,7 @@ const seedData = async () => {
         phone: '9876543210',
         role: 'agent',
       });
-      console.log('Seeded default agent user: agent@swiftparcel.com / Agent@123');
+      console.log(`Seeded agent user: ${agentEmail}`);
     } else {
       console.log('Agent user already exists.');
     }

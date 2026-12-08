@@ -15,7 +15,7 @@ export default function NavBar() {
       <div className="navbar-inner">
         <Link to={token ? '/my-parcels' : '/'} className="brand">
           <span className="brand-dot" />
-          SwiftParcel
+          <span>swiftparcel</span>
         </Link>
 
         <nav className="nav-links">

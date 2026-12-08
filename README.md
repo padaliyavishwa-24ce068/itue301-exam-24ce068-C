@@ -114,8 +114,10 @@ itue301-exam-24ce068-C/
    MONGO_URI=mongodb://127.0.0.1:27017/swiftparcel
    JWT_SECRET=your_strong_secret_key
    PORT=5000
+   SEED_AGENT_EMAIL=agent@swiftparcel.com
+   SEED_AGENT_PASSWORD=your_strong_agent_password
    ```
-3. Seed the database (creates 4 hubs including 1 with `isOperational: false`, plus default agent `agent@swiftparcel.com` / `Agent@123`):
+3. Set a strong `SEED_AGENT_PASSWORD` in `backend/.env`, then seed the database (creates 4 hubs including 1 with `isOperational: false`, plus an agent using the configured email and password):
    ```bash
    cd backend
    npm install
@@ -167,7 +169,7 @@ The Express API starts on `http://localhost:5000` (or the `PORT` defined in `bac
 | `POST` | `/api/v1/parcels` | Customer | Validate body, verify operational hub, compute charge, save, emit `parcel-booked`, return `201` |
 | `GET` | `/api/v1/parcels/my` | Customer | List logged-in customer's parcels sorted newest first (`populate('originHubId', 'name city')`) |
 | `PATCH` | `/api/v1/parcels/:id/cancel` | Owner only | Cancel parcel if `status === 'booked'` (`403` if not owner, `400` if not booked) |
-| `PATCH` | `/api/v1/parcels/:id/status` | Agent | Advance status forward only: `booked → in-transit → out-for-delivery → delivered` |
+| `PATCH` | `/api/v1/parcels/:id/status` | Agent | Advance status forward only using a parcel's tracking ID or MongoDB `_id`: `booked → in-transit → out-for-delivery → delivered` |
 
 ---
 
@@ -192,7 +194,7 @@ Measured using `npm run build` (`vite build`) before and after converting `Agent
 
 1. Run `npm run build` and `npm run preview` (or `npm run dev`) in `/frontend`.
 2. Open Chrome DevTools → **Network** tab → enable **Disable cache** and select **Slow 3G** throttling.
-3. Log in as an agent (`agent@swiftparcel.com` / `Agent@123`) and navigate to `/my-parcels` — observe that only the main bundle loads and `AgentPanel` is **not** downloaded.
+3. Log in using the agent email and password configured in `backend/.env`, then navigate to `/my-parcels` — observe that only the main bundle loads and `AgentPanel` is **not** downloaded.
 4. Click **Agent Panel** (`/agent`) in the navbar — observe the `"Loading agent tools…"` fallback briefly and verify in the Network tab that `AgentPanel-*.js` downloads on demand.
 
 ---

@@ -55,7 +55,7 @@ export default function AgentPanel() {
     setError('');
     setFeedback('');
     if (!parcelId.trim()) {
-      setError('Please enter a Parcel ID.');
+      setError('Please enter a parcel tracking ID.');
       return;
     }
 
@@ -104,13 +104,13 @@ export default function AgentPanel() {
           </p>
           <form onSubmit={handleStatusUpdate} className="form">
             <div className="form-group">
-              <label htmlFor="parcelId">Parcel MongoDB ID</label>
+              <label htmlFor="parcelId">Parcel Tracking ID</label>
               <input
                 id="parcelId"
                 type="text"
                 value={parcelId}
                 onChange={(e) => setParcelId(e.target.value)}
-                placeholder="Paste parcel _id"
+                placeholder="e.g. SP17967195160243116"
                 required
               />
             </div>

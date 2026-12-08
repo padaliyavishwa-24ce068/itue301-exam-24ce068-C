@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const Parcel = require('../models/Parcel');
 const Hub = require('../models/Hub');
 const Customer = require('../models/Customer');
@@ -123,7 +124,10 @@ const cancelParcel = async (req, res, next) => {
 const updateParcelStatus = async (req, res, next) => {
   try {
     const { status } = req.body;
-    const parcel = await Parcel.findById(req.params.id);
+    const parcelId = req.params.id.trim();
+    const parcel = mongoose.isValidObjectId(parcelId)
+      ? await Parcel.findById(parcelId)
+      : await Parcel.findOne({ trackingId: parcelId });
 
     if (!parcel) {
       return res.status(404).json({

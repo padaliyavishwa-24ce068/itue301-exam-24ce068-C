@@ -19,7 +19,8 @@ export default function LoginPage() {
   if (token && customer) {
     return (
       <section className="page-container">
-        <div className="card auth-card">
+        <div className="card welcome-card">
+          <span className="eyebrow">Your delivery desk</span>
           <h1>Welcome back, {customer.name}</h1>
           <p className="muted">
             You are signed in as <strong>{customer.email}</strong> ({role}).
@@ -114,17 +115,48 @@ export default function LoginPage() {
   };
 
   return (
-    <section className="page-container">
+    <section className="auth-page">
+      <div className="auth-story">
+        <span className="eyebrow">A better way to send</span>
+        <h1>Good things<br />are <span>going places.</span></h1>
+        <p className="auth-story-copy">
+          From your doorstep to their hands. Book a pickup, follow every mile, and leave the delivery details to us.
+        </p>
+        <div className="route-card" aria-label="Sample parcel route from Ahmedabad to Mumbai">
+          <span className="route-caption">On the move · West India</span>
+          <div className="route-line">
+            <div className="route-stop">
+              <span className="route-pin" />
+              <span>Ahmedabad</span>
+              <small>Picked up</small>
+            </div>
+            <span className="route-dash" />
+            <span className="route-van" aria-hidden="true">➜</span>
+            <span className="route-dash" />
+            <div className="route-stop">
+              <span className="route-pin end" />
+              <span>Mumbai</span>
+              <small>On its way</small>
+            </div>
+          </div>
+        </div>
+        <div className="story-perks">
+          <span>Simple parcel booking</span>
+          <span>Clear, upfront pricing</span>
+          <span>Updates at every step</span>
+        </div>
+      </div>
+
       <div className="card auth-card">
         <div className="auth-header">
-          <h1>{mode === 'login' ? 'Sign In to SwiftParcel' : 'Create Customer Account'}</h1>
+          <span className="eyebrow">{mode === 'login' ? 'Welcome back' : 'Get started'}</span>
+          <h1>{mode === 'login' ? 'Sign in' : 'Create your account'}</h1>
           <p className="muted">
             {mode === 'login'
-              ? 'Book couriers and track parcel deliveries in real time.'
-              : 'Register as a customer to start booking parcels.'}
+              ? 'Your parcels are just a sign-in away.'
+              : 'Join SwiftParcel and send with confidence.'}
           </p>
         </div>
-
         <div className="tab-switch">
           <button
             type="button"
