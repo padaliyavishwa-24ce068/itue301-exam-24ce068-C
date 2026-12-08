@@ -45,7 +45,7 @@ SwiftParcel is a full-stack courier booking and parcel tracking platform built w
 ## Project Folder Structure
 
 ```text
-itue301-exam-[roll-number]-[batch]/
+itue301-exam-24ce068-C/
 ├── .gitignore
 ├── README.md
 ├── backend/
